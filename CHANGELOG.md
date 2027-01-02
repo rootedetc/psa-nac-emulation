@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.8.5
+
+- Fix VuC injection framing, checksum handling, queue preservation, and FIFO retry behavior.
+- Improve fast usermode artifact discovery and touch bridge diagnostics.
+
 ## v0.8.4
 
 - **Fixed BSI/VUC ECSPI1 flood regression (`launcher-rune/src/state.rs`, `launcher-rune/src/bsi.rs`):** Disabled auto-starting `bsi::Server` on Native launch (it was flooding `nac-vuc-inject.hex` with 26–71 periodic frames before guest RTP sync, overflowing the 64-word RX FIFO and hitting QEMU's 1,024 B `read()`/`ftruncate()` limit). Also paced `VucBridge::flush()` to at most `4` frames per batch with a `50 ms` inter-batch interval when manually enabled.
